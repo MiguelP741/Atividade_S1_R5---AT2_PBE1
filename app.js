@@ -10,12 +10,16 @@ app.post(`/notas/media`, (req, res) => {
 
     try {
         const { nome, notasAlunos } = req.body;
+//nome: armazena o nome do aluno
+//notasAlunos: armazena as notas do alunos
         const somatoria = notasAlunos.reduce((acc, nota) => acc + nota);
+//somatoria: vai ser o resultado da soma de todas as notas para fazer a média em seguida
         const media = somatoria / notasAlunos.length;
+//media: o resultado da média do aluno
         if (media < 6) {
-            res.status(201).json({ menssagem: (`O aluno ${nome} está reprovado a media dele é de ${media}`) })
+            res.status(201).json({ menssagem: (`${nome} foi reprovado! A media dele(a) é ${media}`) });
         } else {
-            res.status(201).json({ menssagem: (`O aluno ${nome} esta Aprovado a media dele foi de ${media}`) })
+            res.status(201).json({ menssagem: (`${nome} foi aprovado! A media dele(a) é ${media}`) });
         }
 
 
