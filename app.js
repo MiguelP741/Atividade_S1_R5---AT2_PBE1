@@ -1,16 +1,16 @@
-//Atividade 1
+//Atividade 2
 const express = require('express');
 const app = express();
 const PORT = 8081;
 
 app.use(express.json());
 
-app.post('/usuario/novo', (req, res) => {
+app.post('/notas/media', (req, res) => {
     try {
-        const { nome, email, senha } = req.body;
-        console.log(nome, email, senha);
+        const { nome, notas } = req.body;
+        console.log(nome, notas);
         //novoUsuario: para o terminal mostrar as informações que o usuário colocou
-        if (nome == undefined || email == undefined || senha == undefined || nome.length >= 3 || email.include(`@`) || senha.length >= 4) {
+        if (nome == undefined || notas == undefined || notas == isNaN || nome != isNaN || notas != "" || nome != "") {
             return res.status(400).send(`Você digitou um dos campos errado! Tente novamente.`)
             //if: para o usuário não digitar o nome, senha e email errados
         }
